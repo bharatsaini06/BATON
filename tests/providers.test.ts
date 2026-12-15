@@ -33,7 +33,8 @@ test("Gemini adapter: JSON mode, system instruction, key header", async () => {
     const out = await call("SYS", "USER");
     assert.equal(out, '{"claims":[]}');
     const c = m.calls[0];
-    assert.match(c.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-2\.5-flash:generateContent$/);
+    // assert.match(c.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-2\.5-flash:generateContent$/);
+    assert.match(c.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-3\.5-flash-lite:generateContent$/);
     assert.equal(c.headers["x-goog-api-key"], "gk");
     assert.equal(c.body.systemInstruction.parts[0].text, "SYS");
     assert.equal(c.body.contents[0].parts[0].text, "USER");
