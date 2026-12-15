@@ -10,7 +10,7 @@ export type Provider = "gemini" | "anthropic" | "openai";
 export interface AiConfig { provider: Provider; model: string; key: string; baseUrl: string; timeoutMs: number }
 
 const DEFAULT_MODEL: Record<Provider, string> = {
-  gemini: "gemini-2.5-flash",
+  gemini: "gemini-3.5-flash-lite",
   anthropic: "claude-haiku-5-5",
   openai: "gpt-4.1-mini",
 };
